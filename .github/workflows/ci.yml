@@ -1,0 +1,68 @@
+# Runs once the project has a GitHub repository. The trainers' answer key is not in it, so the tests
+# that need the key skip themselves here.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-zip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff bandit
+      - run: ruff check danaus tests scripts
+      - run: bandit -r danaus -q -ll
+      - run: python scripts/package.py --draft
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin-zip
+          path: dist/*.zip
+
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest QGIS that Danaus supports, the long-term release, and the newest release.
+        qgis: ["release-3_28", "ltr", "stable"]
+    container: qgis/qgis:${{ matrix.qgis }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PIP_BREAK_SYSTEM_PACKAGES: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install pytest pytest-qgis jsonschema
+      # The container runs as another user, and git refuses a folder it doesn't own.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: python3 -m pytest -q
+
+  player:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: player
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: player/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: The player in the plugin is the one built here
+        run: git diff --exit-code -- ../danaus/export/assets/player

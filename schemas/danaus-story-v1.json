@@ -1,0 +1,839 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://afina.example/schemas/danaus-story-v1.json",
+  "title": "Danaus Story Format v1",
+  "description": "A published story. Used by the plugin, exports and the AFINA website. It never holds private notes, pending AI drafts or QGIS layer ids.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "story",
+    "theme",
+    "emotion",
+    "chapters",
+    "layers",
+    "assets"
+  ],
+  "properties": {
+    "format": {
+      "const": "danaus-story-v1"
+    },
+    "story": {
+      "$ref": "#/$defs/metadata"
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "description": "The theme package the story was published with. Older files used afina, dusk or paper; players treat those as afina-classic.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{3,40}$|^(afina|dusk|paper)$"
+        },
+        "version": {
+          "type": "string"
+        },
+        "overrides": {
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "layout": {
+          "enum": [
+            "sidebar",
+            "cinematic",
+            "report",
+            "swipe",
+            "timeline",
+            "fieldtour"
+          ]
+        },
+        "dark": {
+          "type": "boolean"
+        },
+        "moods": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "calm",
+              "joy",
+              "hope",
+              "tense",
+              "sad",
+              "triumph",
+              "unsettled"
+            ]
+          }
+        },
+        "motion": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "flyToMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8000
+            },
+            "transition": {
+              "enum": [
+                "fade",
+                "slide",
+                "none"
+              ]
+            },
+            "routeDraw": {
+              "type": "boolean"
+            }
+          }
+        },
+        "captionsRequired": {
+          "type": "boolean"
+        },
+        "comments": {
+          "type": "boolean"
+        }
+      }
+    },
+    "emotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "arc"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "full",
+            "facts"
+          ]
+        },
+        "arc": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/arcPoint"
+          }
+        }
+      }
+    },
+    "basemap": {
+      "$ref": "#/$defs/basemap"
+    },
+    "intro": {
+      "$ref": "#/$defs/intro"
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/chapter"
+      }
+    },
+    "closing": {
+      "$ref": "#/$defs/closing"
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/layer"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "opening": {
+          "$ref": "#/$defs/audioTrack"
+        },
+        "closing": {
+          "$ref": "#/$defs/audioTrack"
+        }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/track"
+      },
+      "description": "Only in the timeline and field tour layouts."
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "language",
+        "created",
+        "updated",
+        "badge"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string",
+          "minLength": 2
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "licence": {
+          "type": "string"
+        },
+        "credits": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "badge": {
+          "type": "boolean"
+        }
+      }
+    },
+    "arcPoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chapter",
+        "mood",
+        "valence",
+        "arousal"
+      ],
+      "properties": {
+        "chapter": {
+          "type": "string"
+        },
+        "mood": {
+          "type": "string"
+        },
+        "valence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -1,
+          "maximum": 1
+        },
+        "arousal": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "basemap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "url",
+        "attribution"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "vector-style"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "intro": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "cover": {
+          "$ref": "#/$defs/image"
+        }
+      }
+    },
+    "closing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "credits": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "string"
+        },
+        "contact": {
+          "type": "string"
+        }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "center",
+        "zoom",
+        "bearing",
+        "pitch",
+        "durationMs",
+        "easing",
+        "bounds"
+      ],
+      "properties": {
+        "center": {
+          "$ref": "#/$defs/lonLat"
+        },
+        "zoom": {
+          "type": "number"
+        },
+        "bearing": {
+          "type": "number"
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "easing": {
+          "enum": [
+            "ease-in",
+            "ease-out",
+            "ease-in-out"
+          ]
+        },
+        "bounds": {
+          "$ref": "#/$defs/bounds"
+        }
+      }
+    },
+    "lonLat": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "bounds": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset",
+        "alt"
+      ],
+      "properties": {
+        "asset": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caption": {
+          "type": "string"
+        },
+        "credit": {
+          "type": "string"
+        }
+      }
+    },
+    "mapImage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset",
+        "alt"
+      ],
+      "properties": {
+        "asset": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        },
+        "beforeLabel": {
+          "type": "string"
+        },
+        "afterLabel": {
+          "type": "string"
+        },
+        "tracks": {
+          "type": "object",
+          "description": "Per track id, the parts' points as shares of the picture's width and height.",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "legendItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "asset"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        }
+      }
+    },
+    "grade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "saturation",
+        "warmth",
+        "vignette"
+      ],
+      "properties": {
+        "saturation": {
+          "type": "number"
+        },
+        "warmth": {
+          "type": "number"
+        },
+        "vignette": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "driver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "value",
+        "unit",
+        "source",
+        "basis"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "story",
+            "range",
+            ""
+          ]
+        }
+      }
+    },
+    "mood": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "grade",
+        "typeWeight",
+        "drivers"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "valence": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "arousal": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "grade": {
+          "$ref": "#/$defs/grade"
+        },
+        "typeWeight": {
+          "enum": [
+            300,
+            400,
+            500
+          ]
+        },
+        "drivers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/driver"
+          }
+        },
+        "variant": {
+          "enum": [
+            "",
+            "calm",
+            "joy",
+            "hope",
+            "tense",
+            "sad",
+            "triumph",
+            "unsettled"
+          ]
+        }
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "body",
+        "layout",
+        "camera",
+        "layers",
+        "mood",
+        "readingSeconds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "placeName": {
+          "type": "string"
+        },
+        "layout": {
+          "enum": [
+            "side",
+            "full",
+            "swipe"
+          ]
+        },
+        "camera": {
+          "$ref": "#/$defs/camera"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "time": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$",
+          "description": "The place's own clock time, with no offset."
+        },
+        "mood": {
+          "$ref": "#/$defs/mood"
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mapImage": {
+          "$ref": "#/$defs/mapImage"
+        },
+        "image": {
+          "$ref": "#/$defs/image"
+        },
+        "legend": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/legendItem"
+          }
+        },
+        "audio": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/audioTrack"
+          },
+          "maxItems": 3
+        },
+        "commentForm": {
+          "type": "boolean"
+        },
+        "readingSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeHasClock": {
+          "type": "boolean",
+          "description": "False when the author gave only a date."
+        },
+        "travelledKm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ids of the journeys shown in this chapter."
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "asset"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "geojson",
+            "image"
+          ]
+        },
+        "asset": {
+          "type": "string"
+        },
+        "bounds": {
+          "$ref": "#/$defs/bounds"
+        },
+        "style": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "popupFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "type": "object"
+        },
+        "role": {
+          "enum": [
+            "",
+            "Boundary",
+            "Zone",
+            "Points",
+            "Route",
+            "Lines",
+            "Background"
+          ]
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "mime",
+        "bytes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "mime": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "licence": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        }
+      }
+    },
+    "audioTrack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "asset",
+        "volume",
+        "gainDb",
+        "loop"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "narration",
+            "ambience",
+            "music"
+          ]
+        },
+        "asset": {
+          "type": "string"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "gainDb": {
+          "type": "number"
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "captions": {
+          "type": "string"
+        },
+        "transcript": {
+          "type": "string"
+        }
+      }
+    },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "parts"
+      ],
+      "description": "A journey. Parts are split where nothing was recorded. Points are longitude, latitude and clock seconds.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        }
+      }
+    }
+  }
+}

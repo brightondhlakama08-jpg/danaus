@@ -1,0 +1,26 @@
+[general]
+name=Danaus
+qgisMinimumVersion=3.28
+qgisMaximumVersion=4.99
+description=Story maps for QGIS
+version=0.2.0
+author=AFINA Environmental and Marketing Consultants
+email=[CONTACT EMAIL]
+
+about=Danaus turns a QGIS project into a scrolling story map that opens on any phone or laptop, even offline. Give each layer a role and a theme styles the map. Capture chapters, check field data from KoboToolbox, ODK or QField, and write the story yourself or with the optional AI assistant, whose drafts are never published until you accept them. Building and exporting are free and work offline. Hosting, partner reporting, premium themes and AI voice-over need an AFINA account; AI text can use your own Anthropic API key. By AFINA Environmental and Marketing Consultants, Harare, Zimbabwe.
+
+tracker=[TRACKER URL]
+repository=[REPO URL]
+homepage=[REPO URL]
+
+changelog=
+    0.2.0 - Renamed from Ngano to Danaus. Settings and stories move over automatically. New: layer roles, four themes and a theme builder, six story layouts, routes from points, field data checks, PDF reports, a built-in guide.
+    0.1.0 - First experimental release, as Ngano.
+
+tags=story map,storytelling,web,offline,ngo,reporting,kobotoolbox,field data,esia,themes
+category=Web
+icon=icons/danaus-plugin-icon-64.png
+experimental=True
+deprecated=False
+hasProcessingProvider=no
+server=False

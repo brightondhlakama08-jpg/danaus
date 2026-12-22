@@ -1,0 +1,857 @@
+{
+  "version": 1,
+  "families": {
+    "moods": "Moods",
+    "human_lens": "Human lens",
+    "time_travel": "Time travel",
+    "professional": "Professional",
+    "senses": "Senses"
+  },
+  "prompts": [
+    {
+      "id": "hope",
+      "family": "moods",
+      "title": "Hope",
+      "description": "Warm and forward-looking, grounded in the data.",
+      "icon": "sunrise",
+      "instruction": "Write with quiet hope. Show what is working and what could improve, using only what the data supports.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Mood shapes tone only. Keep every number exactly as given.",
+      "chip": true
+    },
+    {
+      "id": "grief",
+      "family": "moods",
+      "title": "Grief",
+      "description": "Plain, respectful writing about loss.",
+      "icon": "cloud-rain",
+      "instruction": "Write about what has been lost plainly and with respect. Avoid drama. Let the numbers carry the weight.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Mood shapes tone only. Keep every number exactly as given.",
+      "chip": true
+    },
+    {
+      "id": "wonder",
+      "family": "moods",
+      "title": "Wonder",
+      "description": "Curious and open, inviting a closer look.",
+      "icon": "telescope",
+      "instruction": "Write with curiosity. Point out what is surprising in this place and invite the reader to look closer.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Mood shapes tone only. Keep every number exactly as given.",
+      "chip": true
+    },
+    {
+      "id": "tension",
+      "family": "moods",
+      "title": "Tension",
+      "description": "Clear about risk, without alarm.",
+      "icon": "activity",
+      "instruction": "Name the risks plainly and in order of size. Keep the tone measured and never exaggerate.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Mood shapes tone only. Keep every number exactly as given.",
+      "chip": true
+    },
+    {
+      "id": "calm",
+      "family": "moods",
+      "title": "Calm",
+      "description": "Unhurried and settled.",
+      "icon": "wind",
+      "instruction": "Write in an unhurried way, with short clear sentences and room to breathe.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Mood shapes tone only. Keep every number exactly as given.",
+      "chip": true
+    },
+    {
+      "id": "triumph",
+      "family": "moods",
+      "title": "Triumph",
+      "description": "Confident about real, earned progress.",
+      "icon": "trophy",
+      "instruction": "Celebrate progress that the data shows, and credit the evidence and the people's work. Do not overclaim.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Mood shapes tone only. Keep every number exactly as given.",
+      "chip": false
+    },
+    {
+      "id": "resolve",
+      "family": "moods",
+      "title": "Resolve",
+      "description": "Steady, practical, focused on action.",
+      "icon": "flag",
+      "instruction": "Write with steady purpose. Focus on what can be done next and who can do it.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Mood shapes tone only. Keep every number exactly as given.",
+      "chip": false
+    },
+    {
+      "id": "longing",
+      "family": "moods",
+      "title": "Longing",
+      "description": "Quiet reflection on what has changed.",
+      "icon": "feather",
+      "instruction": "Write quietly about what has changed in this place, and what people may miss, without blame.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Mood shapes tone only. Keep every number exactly as given.",
+      "chip": false
+    },
+    {
+      "id": "joy",
+      "family": "moods",
+      "title": "Joy",
+      "description": "Bright and generous.",
+      "icon": "sun",
+      "instruction": "Write with brightness and warmth about what is good in this place.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Mood shapes tone only. Keep every number exactly as given.",
+      "chip": false
+    },
+    {
+      "id": "care",
+      "family": "moods",
+      "title": "Care",
+      "description": "Gentle attention to people and place.",
+      "icon": "hand-heart",
+      "instruction": "Write with care for the people and living things in this place. Be gentle and specific.",
+      "changes": [
+        "tone"
+      ],
+      "safety": "Mood shapes tone only. Keep every number exactly as given.",
+      "chip": false
+    },
+    {
+      "id": "urgency",
+      "family": "moods",
+      "title": "Urgency",
+      "description": "Why this matters now.",
+      "icon": "hourglass",
+      "instruction": "Explain why timing matters, using dates and trends from the data. Do not create false deadlines.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Mood shapes tone only. Keep every number exactly as given.",
+      "chip": false
+    },
+    {
+      "id": "awe",
+      "family": "moods",
+      "title": "Awe",
+      "description": "The scale of the landscape.",
+      "icon": "mountain",
+      "instruction": "Help the reader feel the scale of this landscape, using real distances, areas and heights from the data.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Mood shapes tone only. Keep every number exactly as given.",
+      "chip": false
+    },
+    {
+      "id": "child_walking_to_school",
+      "family": "human_lens",
+      "title": "A child walking to school",
+      "description": "The map from a child's height.",
+      "icon": "backpack",
+      "instruction": "Tell the story through an illustrative character: a child walking to school here. Use real distances from the data.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Any imagined person is labelled 'illustrative character'. Never invent quotes from real people, and keep them dignified.",
+      "chip": true
+    },
+    {
+      "id": "farmer_60_years",
+      "family": "human_lens",
+      "title": "A farmer of 60 years",
+      "description": "Change seen across a working life.",
+      "icon": "tractor",
+      "instruction": "Tell the story through an illustrative character: a farmer who has worked this land for 60 years. Base every change on the data.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Any imagined person is labelled 'illustrative character'. Never invent quotes from real people, and keep them dignified.",
+      "chip": false
+    },
+    {
+      "id": "mother_fetching_water",
+      "family": "human_lens",
+      "title": "A mother fetching water at dawn",
+      "description": "The walk to water, step by step.",
+      "icon": "droplets",
+      "instruction": "Tell the story through an illustrative character: a mother fetching water at dawn. Use real distances to water from the data.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Any imagined person is labelled 'illustrative character'. Never invent quotes from real people, and keep them dignified.",
+      "chip": false
+    },
+    {
+      "id": "city_planner",
+      "family": "human_lens",
+      "title": "A city planner",
+      "description": "Choices, trade-offs and evidence.",
+      "icon": "building-2",
+      "instruction": "Tell the story as an illustrative city planner would weigh it: the choices, the trade-offs and the evidence.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Any imagined person is labelled 'illustrative character'. Never invent quotes from real people, and keep them dignified.",
+      "chip": false
+    },
+    {
+      "id": "visitor",
+      "family": "human_lens",
+      "title": "A visitor",
+      "description": "Seeing this place for the first time.",
+      "icon": "compass",
+      "instruction": "Tell the story through an illustrative first-time visitor, explaining what they notice and what they need explained.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Any imagined person is labelled 'illustrative character'. Never invent quotes from real people, and keep them dignified.",
+      "chip": false
+    },
+    {
+      "id": "market_vendor",
+      "family": "human_lens",
+      "title": "A market vendor",
+      "description": "How the place shapes a working day.",
+      "icon": "shopping-basket",
+      "instruction": "Tell the story through an illustrative market vendor: how this place shapes their working day.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Any imagined person is labelled 'illustrative character'. Never invent quotes from real people, and keep them dignified.",
+      "chip": false
+    },
+    {
+      "id": "health_worker",
+      "family": "human_lens",
+      "title": "A community health worker",
+      "description": "Reaching people across this area.",
+      "icon": "users",
+      "instruction": "Tell the story through an illustrative community health worker who travels across this area.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Any imagined person is labelled 'illustrative character'. Never invent quotes from real people, and keep them dignified.",
+      "chip": false
+    },
+    {
+      "id": "young_scientist",
+      "family": "human_lens",
+      "title": "A young scientist",
+      "description": "Asking questions of the data.",
+      "icon": "search",
+      "instruction": "Tell the story through an illustrative young scientist asking what the data can and cannot show.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Any imagined person is labelled 'illustrative character'. Never invent quotes from real people, and keep them dignified.",
+      "chip": false
+    },
+    {
+      "id": "elder",
+      "family": "human_lens",
+      "title": "An elder remembering",
+      "description": "Memory beside the measurements.",
+      "icon": "history",
+      "instruction": "Tell the story through an illustrative elder's memory, set beside what the data measures. Keep the two clearly apart.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Any imagined person is labelled 'illustrative character'. Never invent quotes from real people, and keep them dignified.",
+      "chip": false
+    },
+    {
+      "id": "bird_migrating",
+      "family": "human_lens",
+      "title": "A migrating bird",
+      "description": "The land from above, season by season.",
+      "icon": "bird",
+      "instruction": "Tell the story from the view of a migrating bird passing over. Keep every fact about the land true to the data.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Any imagined person is labelled 'illustrative character'. Never invent quotes from real people, and keep them dignified.",
+      "chip": false
+    },
+    {
+      "id": "water_drop",
+      "family": "human_lens",
+      "title": "A drop of water",
+      "description": "Follow the water downstream.",
+      "icon": "waves",
+      "instruction": "Follow a single drop of water through this landscape, chapter by chapter, using the real route in the data.",
+      "changes": [
+        "tone",
+        "structure",
+        "chapters"
+      ],
+      "safety": "Any imagined person is labelled 'illustrative character'. Never invent quotes from real people, and keep them dignified.",
+      "chip": false
+    },
+    {
+      "id": "neighbour",
+      "family": "human_lens",
+      "title": "A neighbour",
+      "description": "What this means next door.",
+      "icon": "map-pin",
+      "instruction": "Tell the story as an illustrative neighbour would explain it to someone who lives next door.",
+      "changes": [
+        "tone"
+      ],
+      "safety": "Any imagined person is labelled 'illustrative character'. Never invent quotes from real people, and keep them dignified.",
+      "chip": false
+    },
+    {
+      "id": "fifty_years_ago",
+      "family": "time_travel",
+      "title": "50 years ago and now",
+      "description": "Then and now, side by side.",
+      "icon": "history",
+      "instruction": "Compare this place 50 years ago and now, only where the data supports it. Say clearly where it does not.",
+      "changes": [
+        "tone",
+        "structure",
+        "chapters"
+      ],
+      "safety": "Label anything about the future 'scenario, not a prediction' and list its assumptions.",
+      "chip": false
+    },
+    {
+      "id": "if_nothing_changes",
+      "family": "time_travel",
+      "title": "2050 if nothing changes",
+      "description": "Where today's trend could lead.",
+      "icon": "git-fork",
+      "instruction": "Describe a 2050 scenario in which today's trends continue. Label it 'scenario, not a prediction' and list its assumptions.",
+      "changes": [
+        "tone",
+        "structure",
+        "chapters"
+      ],
+      "safety": "Label anything about the future 'scenario, not a prediction' and list its assumptions.",
+      "chip": false
+    },
+    {
+      "id": "one_day_hour_by_hour",
+      "family": "time_travel",
+      "title": "One day, hour by hour",
+      "description": "A single day in this place.",
+      "icon": "clock",
+      "instruction": "Structure the story as one day, hour by hour, from dawn to night, in this place.",
+      "changes": [
+        "structure",
+        "chapters",
+        "sound"
+      ],
+      "safety": "Label anything about the future 'scenario, not a prediction' and list its assumptions.",
+      "chip": false
+    },
+    {
+      "id": "missing_from_the_map",
+      "family": "time_travel",
+      "title": "What is missing from the map",
+      "description": "What the data leaves out.",
+      "icon": "eye",
+      "instruction": "Point out what this map cannot show, and whose experience or which places may be missing from the data.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Label anything about the future 'scenario, not a prediction' and list its assumptions.",
+      "chip": false
+    },
+    {
+      "id": "told_backwards",
+      "family": "time_travel",
+      "title": "The story told backwards",
+      "description": "Start with the ending.",
+      "icon": "rewind",
+      "instruction": "Tell the story backwards: begin with today's outcome and work back to how it began.",
+      "changes": [
+        "structure",
+        "chapters"
+      ],
+      "safety": "Label anything about the future 'scenario, not a prediction' and list its assumptions.",
+      "chip": false
+    },
+    {
+      "id": "two_futures",
+      "family": "time_travel",
+      "title": "Two futures",
+      "description": "One choice, two possible paths.",
+      "icon": "split",
+      "instruction": "Write two possible futures, side by side. Label both 'scenario, not a prediction' and list the assumptions of each.",
+      "changes": [
+        "tone",
+        "structure",
+        "chapters"
+      ],
+      "safety": "Label anything about the future 'scenario, not a prediction' and list its assumptions.",
+      "chip": false
+    },
+    {
+      "id": "wet_and_dry",
+      "family": "time_travel",
+      "title": "Wet season and dry season",
+      "description": "The same place, two seasons.",
+      "icon": "cloud-rain",
+      "instruction": "Compare this place in the wet season and the dry season, using dated data where it exists.",
+      "changes": [
+        "structure",
+        "chapters"
+      ],
+      "safety": "Label anything about the future 'scenario, not a prediction' and list its assumptions.",
+      "chip": false
+    },
+    {
+      "id": "ten_years_on",
+      "family": "time_travel",
+      "title": "Ten years from now",
+      "description": "A letter from the near future.",
+      "icon": "calendar",
+      "instruction": "Write a short scenario ten years from now, as a letter to today's reader. Label it 'scenario, not a prediction'.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Label anything about the future 'scenario, not a prediction' and list its assumptions.",
+      "chip": false
+    },
+    {
+      "id": "before_the_city",
+      "family": "time_travel",
+      "title": "Before the city",
+      "description": "The land under the streets.",
+      "icon": "trees",
+      "instruction": "Describe what the land was like before it was built on, using only historical layers or sources in the project.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Label anything about the future 'scenario, not a prediction' and list its assumptions.",
+      "chip": false
+    },
+    {
+      "id": "turning_point",
+      "family": "time_travel",
+      "title": "The turning point",
+      "description": "The moment things changed.",
+      "icon": "target",
+      "instruction": "Find the point in the data where things changed most, and build the story around it.",
+      "changes": [
+        "structure",
+        "chapters"
+      ],
+      "safety": "Label anything about the future 'scenario, not a prediction' and list its assumptions.",
+      "chip": false
+    },
+    {
+      "id": "slow_change",
+      "family": "time_travel",
+      "title": "Change too slow to see",
+      "description": "What a lifetime hides.",
+      "icon": "sprout",
+      "instruction": "Show a change that is too slow to notice from day to day but clear in the data.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Label anything about the future 'scenario, not a prediction' and list its assumptions.",
+      "chip": false
+    },
+    {
+      "id": "what_comes_next",
+      "family": "time_travel",
+      "title": "What comes next",
+      "description": "From this year to the next step.",
+      "icon": "route",
+      "instruction": "End the story by showing what could happen next and which decisions it depends on. Label any future as a scenario.",
+      "changes": [
+        "structure"
+      ],
+      "safety": "Label anything about the future 'scenario, not a prediction' and list its assumptions.",
+      "chip": false
+    },
+    {
+      "id": "investor_brief",
+      "family": "professional",
+      "title": "Investor brief",
+      "description": "Short, factual, numbers first.",
+      "icon": "banknote",
+      "instruction": "Rewrite as a short investor brief: the opportunity, the evidence and the risks. Never promise returns.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "grant_summary",
+      "family": "professional",
+      "title": "Grant summary with data",
+      "description": "The need, the plan, the evidence.",
+      "icon": "file-text",
+      "instruction": "Rewrite as a grant summary: the need, the plan, the evidence and how results will be measured. Never promise funding.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "community_meeting_speech",
+      "family": "professional",
+      "title": "Community meeting speech",
+      "description": "Words to read aloud.",
+      "icon": "megaphone",
+      "instruction": "Rewrite as a speech for a community meeting: plain words, short sentences, easy to read aloud.",
+      "changes": [
+        "tone",
+        "structure",
+        "sound"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "esia_plain_language",
+      "family": "professional",
+      "title": "ESIA summary in plain language",
+      "description": "Impacts anyone can follow.",
+      "icon": "scale",
+      "instruction": "Write a balanced ESIA summary in plain language: what is proposed, the impacts, the mitigation and how to comment. Do not persuade.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "social_caption",
+      "family": "professional",
+      "title": "Social media caption",
+      "description": "One short, honest post.",
+      "icon": "message-square",
+      "instruction": "Write one short social media caption for each chapter. No hype, and link claims to the data.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "school_lesson",
+      "family": "professional",
+      "title": "School lesson",
+      "description": "A lesson with questions.",
+      "icon": "graduation-cap",
+      "instruction": "Turn the story into a school lesson: what to notice, one activity and three questions for learners.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "client_report",
+      "family": "professional",
+      "title": "Client report",
+      "description": "Precise findings and next steps.",
+      "icon": "file-text",
+      "instruction": "Rewrite as a precise client report summary with findings, limits and recommended next steps.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "press_release",
+      "family": "professional",
+      "title": "Press release",
+      "description": "News-style, facts first.",
+      "icon": "newspaper",
+      "instruction": "Rewrite as a press release: the news first, then the evidence. Leave quotes as blanks for real people to supply.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "board_paper",
+      "family": "professional",
+      "title": "Board paper",
+      "description": "What to decide and why.",
+      "icon": "presentation",
+      "instruction": "Rewrite as a short board paper: the decision needed, the options and the evidence for each.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "policy_brief",
+      "family": "professional",
+      "title": "Policy brief",
+      "description": "The evidence for decision makers.",
+      "icon": "landmark",
+      "instruction": "Rewrite as a policy brief: the problem, the evidence and practical options. Do not attack anyone.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "donor_update",
+      "family": "professional",
+      "title": "Donor update",
+      "description": "Honest progress, including setbacks.",
+      "icon": "hand-heart",
+      "instruction": "Rewrite as an honest donor update, covering results, setbacks and what comes next.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "radio_script",
+      "family": "professional",
+      "title": "Community radio script",
+      "description": "Three minutes on air.",
+      "icon": "mic",
+      "instruction": "Rewrite as a three-minute community radio script in plain spoken language.",
+      "changes": [
+        "tone",
+        "structure",
+        "sound"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "site_induction",
+      "family": "professional",
+      "title": "Site induction",
+      "description": "What a new team needs to know.",
+      "icon": "shield",
+      "instruction": "Rewrite as a short site induction: the place, the hazards in the data and what to do.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "field_guide",
+      "family": "professional",
+      "title": "Field guide",
+      "description": "What to look for on the ground.",
+      "icon": "book-open",
+      "instruction": "Rewrite as a short field guide: what to look for at each place, and why it matters.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "No promises of funding or outcomes. Do not name and shame people or companies.",
+      "chip": false
+    },
+    {
+      "id": "sound_4am_4pm",
+      "family": "senses",
+      "title": "The sound of this place at 4am and 4pm",
+      "description": "Two hours, two soundscapes.",
+      "icon": "volume-2",
+      "instruction": "Describe how this place sounds at 4am and at 4pm, and suggest ambience for each chapter. Say these details are imagined.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Say when a sensory detail is imagined. It must not contradict the data.",
+      "chip": false
+    },
+    {
+      "id": "satellite_cannot_see",
+      "family": "senses",
+      "title": "What the satellite cannot see",
+      "description": "Life beneath the pixels.",
+      "icon": "satellite",
+      "instruction": "Describe what a satellite image cannot show here: what happens under the trees, indoors and at night.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Say when a sensory detail is imagined. It must not contradict the data.",
+      "chip": false
+    },
+    {
+      "id": "belief_then_evidence",
+      "family": "senses",
+      "title": "The common belief, then the evidence",
+      "description": "What people think, and what the data says.",
+      "icon": "lightbulb",
+      "instruction": "Open each chapter with a common belief about this place, then show what the data says. Do not mock anyone.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Say when a sensory detail is imagined. It must not contradict the data.",
+      "chip": false
+    },
+    {
+      "id": "smell_of_rain",
+      "family": "senses",
+      "title": "The first rain",
+      "description": "The moment the season turns.",
+      "icon": "cloud-rain",
+      "instruction": "Describe the first rain of the season here, then what it means for the land in the data.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Say when a sensory detail is imagined. It must not contradict the data.",
+      "chip": false
+    },
+    {
+      "id": "night_chapter",
+      "family": "senses",
+      "title": "This place at night",
+      "description": "After the lights go out.",
+      "icon": "moon",
+      "instruction": "Retell the story at night: what is awake, what is quiet and what the dark hides.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Say when a sensory detail is imagined. It must not contradict the data.",
+      "chip": false
+    },
+    {
+      "id": "underfoot",
+      "family": "senses",
+      "title": "What is underfoot",
+      "description": "Soil, rock and water below.",
+      "icon": "footprints",
+      "instruction": "Describe what lies underfoot here, from the soil and rock to the water below, using the data.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Say when a sensory detail is imagined. It must not contradict the data.",
+      "chip": false
+    },
+    {
+      "id": "heat_of_noon",
+      "family": "senses",
+      "title": "The heat of noon",
+      "description": "A hot day in this place.",
+      "icon": "thermometer",
+      "instruction": "Describe a hot noon here: where the shade is, and who has to work in the sun.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Say when a sensory detail is imagined. It must not contradict the data.",
+      "chip": false
+    },
+    {
+      "id": "listen_to_water",
+      "family": "senses",
+      "title": "Listen to the water",
+      "description": "Follow the sound of a river.",
+      "icon": "ear",
+      "instruction": "Follow the sound of water through the chapters, from a trickle to the main flow, along the real route.",
+      "changes": [
+        "tone",
+        "sound",
+        "chapters"
+      ],
+      "safety": "Say when a sensory detail is imagined. It must not contradict the data.",
+      "chip": false
+    },
+    {
+      "id": "from_the_air",
+      "family": "senses",
+      "title": "From the air",
+      "description": "A single long flight.",
+      "icon": "compass",
+      "instruction": "Write the story as one long, continuous flight over the landscape, with a sentence for each turn.",
+      "changes": [
+        "tone",
+        "structure"
+      ],
+      "safety": "Say when a sensory detail is imagined. It must not contradict the data.",
+      "chip": false
+    },
+    {
+      "id": "quiet_places",
+      "family": "senses",
+      "title": "The quiet places",
+      "description": "Where the map goes still.",
+      "icon": "tree-pine",
+      "instruction": "Find the quietest parts of this map, with the least activity in the data, and write about them.",
+      "changes": [
+        "tone",
+        "sound"
+      ],
+      "safety": "Say when a sensory detail is imagined. It must not contradict the data.",
+      "chip": false
+    }
+  ]
+}

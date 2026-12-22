@@ -1,0 +1,47 @@
+DANAUS LOGO (F3 "route D", December 2026)
+
+The mark is a D. Its stem is charcoal, with a gold start ring at the foot. A dotted route
+leaves the ring and curves round to form the bowl of the D, fading from leaf green at the
+start to sky blue at the end. A butterfly rests where the route ends, at the top of the stem:
+blue forewings and green hindwings, veined like a map, with a deeper map cell at each wing root.
+In the lockup the mark is the D of DANAUS, and the crossbar of each A is three sky-blue dots,
+the same dotted route.
+
+All files are drawn by scripts/build_brand.py into docs/brand. Do not edit them by hand.
+The PNGs here are rendered from them by player/e2e/render-brand.mjs.
+
+SVG files (docs/brand)
+- danaus-lockup.svg, danaus-lockup-reversed.svg   Mark as the D, name and tagline.
+- danaus-name.svg, danaus-name-reversed.svg       The same without the tagline, for narrow spaces.
+- danaus-mark.svg, danaus-mark-reversed.svg       Full detail, 128 px and up.
+- danaus-mark-medium(-reversed).svg               Fewer spots, no grid hatching. 48 to 96 px.
+- danaus-mark-small(-reversed).svg                Wings, body, stem, ring, every other dot. 32 px and below.
+- danaus-mark-flap.svg                            The full mark that flaps twice, then rests.
+- animated-mark.html                              Flap on a loop, light and dark.
+
+PNG files (danaus/icons)
+- mark-small-*, mark-medium-*, mark-*             The mark at each detail level, and -reversed for dark themes.
+- wordmark-*                                      The lockup with tagline (About, Welcome, Settings).
+- name-*                                          The lockup without tagline (the Danaus panel).
+- danaus-plugin-icon-64.png                       QGIS plugin manager icon (metadata.txt icon=).
+
+Colours (AFINA)
+Sky #00AFF0, deep sky #0090C8 (map cell), Leaf #A7C77F, deep leaf #8DB363 (map cell),
+Gold #E3C15E (start ring only), Charcoal #343231.
+Route: sky #00AFF0 to dark leaf #4D7A2E on light backgrounds, to leaf #A7C77F on dark.
+Tagline gold #A9842A on light backgrounds, #E3C15E on dark.
+
+Reversed (dark backgrounds): the stem, ring edge, wing borders, veins, body and antennae
+turn white; the wing spots and the ring's hole turn charcoal. Wing colours never change.
+
+Type
+- The name is drawn from Jost (third_party/jost, OFL) as outlines, so the files look the same
+  with no font installed. The A is two strokes with no bar; the three dots take its place.
+- The tagline is Jost, tracked so it runs from the stem to the end of the S.
+- For web text around the logo, use Jost.
+
+Rules
+- Use the detail level that matches the size (above).
+- Clear space of at least half the mark's height.
+- Never recolour, stretch, rotate, outline or add shadows.
+- Keep "QGIS" out of the product name and the mark. The tagline says "plugin for QGIS".

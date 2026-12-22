@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "id": "afina-classic",
+  "name": "AFINA Classic",
+  "version": "1.0.0",
+  "author": "AFINA Environmental and Marketing Consultants",
+  "licence": "CC BY 4.0",
+  "tier": "free",
+  "description": "The default Danaus look: AFINA sky, leaf and gold on white, with a chapter sidebar.",
+  "good_for": ["Consultancy reports", "Programme updates", "First stories"],
+  "layout": "sidebar",
+  "tokens": {
+    "colors": {
+      "background": "#FFFFFF", "surface": "#F6F5F2", "ink": "#343231", "muted": "#67625E",
+      "accent": "#00AFF0", "accent_2": "#A7C77F", "positive": "#6E9A44", "warning": "#E3B23C", "negative": "#B7441D"
+    },
+    "fonts": {
+      "heading": { "family": "Jost", "file": "fonts/Jost-Variable.ttf", "licence": "OFL" },
+      "body": { "family": "Jost", "file": "fonts/Jost-Variable.ttf", "licence": "OFL" }
+    },
+    "radius_px": 12,
+    "density": "comfortable",
+    "dark": false
+  },
+  "map": {
+    "basemap": { "type": "xyz", "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "attribution": "© OpenStreetMap contributors", "opacity": 0.55, "saturation": -60 },
+    "roles": {
+      "Boundary": { "qml": "styles/boundary.qml", "web": { "fill": null, "stroke": "#343231", "stroke_width": 2 } },
+      "Zone": { "qml": "styles/zone.qml", "web": { "fill": "#A7C77F", "fill_opacity": 0.35, "stroke": "#6E9A44", "stroke_width": 1 } },
+      "Points": { "qml": "styles/points.qml", "web": { "fill": "#00AFF0", "stroke": "#FFFFFF", "stroke_width": 1.5, "marker_size": 9 } },
+      "Route": { "qml": "styles/route.qml", "web": { "stroke": "#343231", "stroke_width": 3, "dash": [0.1, 8] } },
+      "Lines": { "qml": "styles/lines.qml", "web": { "stroke": "#9A948A", "stroke_width": 1.5 } },
+      "Background": { "qml": "styles/background.qml", "web": { "opacity": 0.55 } }
+    },
+    "route": { "style": "dotted", "start_marker": "ring", "end_marker": "pin" },
+    "categorical_palette": ["#6E9A44", "#E3B23C", "#B7441D", "#0090C8", "#7A5A9E"]
+  },
+  "motion": { "fly_to_ms": 1800, "route_draw": true, "transition": "fade", "respect_reduced_motion": true },
+  "sound": { "ambient": null, "ambient_volume": 0.3, "captions_required": true },
+  "moods": {
+    "calm": { "accent": "#3A9D8F", "tint": "#E6F3F1", "sound": null },
+    "joy": { "accent": "#E3B23C", "tint": "#FBF4DE", "sound": null },
+    "hope": { "accent": "#3C8DC4", "tint": "#E5F1FA", "sound": null },
+    "tense": { "accent": "#D9603B", "tint": "#FBE7DF", "sound": null },
+    "triumph": { "accent": "#3E8E4F", "tint": "#E7F2E9", "sound": null }
+  },
+  "print": { "qpt": "print/report.qpt" },
+  "thumbnail": "thumbnail.png",
+  "files": ["theme.json", "thumbnail.png", "styles/boundary.qml", "styles/zone.qml", "styles/points.qml", "styles/route.qml", "styles/lines.qml", "styles/background.qml", "print/report.qpt", "fonts/Jost-Variable.ttf"]
+}

@@ -1,0 +1,29 @@
+# Development configuration only. The plugin itself has no pip dependencies.
+[project]
+name = "danaus"
+version = "0.2.0"
+description = "A story map plugin for QGIS"
+license = "GPL-2.0-or-later"
+requires-python = ">=3.9"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+extend-exclude = [".venv", ".qgis-settings", "danaus/export/assets"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "SIM"]
+ignore = [
+  "S101",  # assert is fine in tests
+  "N802",  # Qt-style method names (initGui, exec)
+  "UP045", # keep Optional-style hints readable for 3.9 targets
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "N", "F811"]
+"scripts/build_brand.py" = ["E501", "S314"]  # drawing data, read from our own files
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qgis_gui_enabled = false
+filterwarnings = ["ignore::DeprecationWarning"]

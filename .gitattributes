@@ -1,0 +1,2 @@
+# Theme files are shared byte for byte with the website, so keep their line endings.
+danaus/themes/** -text

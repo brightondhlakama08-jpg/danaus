@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "id": "story-arc",
+  "name": "Story Arc",
+  "version": "1.0.0",
+  "author": "AFINA Environmental and Marketing Consultants",
+  "licence": "CC BY 4.0",
+  "tier": "free",
+  "description": "Navigate by feeling: a mood line across the top, and each chapter takes its colour from its mood.",
+  "good_for": [
+    "Conservation stories",
+    "Community histories",
+    "Before and after"
+  ],
+  "layout": "cinematic",
+  "tokens": {
+    "colors": {
+      "background": "#FAF8F4",
+      "surface": "#F1EEE8",
+      "ink": "#23272A",
+      "muted": "#5F6366",
+      "accent": "#2F7F74",
+      "accent_2": "#3C8DC4",
+      "positive": "#348B5E",
+      "warning": "#BF881E",
+      "negative": "#C64214"
+    },
+    "fonts": {
+      "heading": {
+        "family": "Georgia",
+        "licence": "system"
+      },
+      "body": {
+        "family": "Jost",
+        "file": "fonts/Jost-Variable.ttf",
+        "licence": "OFL"
+      }
+    },
+    "radius_px": 16,
+    "density": "comfortable",
+    "dark": false
+  },
+  "map": {
+    "basemap": {
+      "type": "vector",
+      "url": "https://tiles.openfreemap.org/styles/positron",
+      "attribution": "OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors",
+      "opacity": 1,
+      "saturation": -30
+    },
+    "roles": {
+      "Boundary": {
+        "qml": "styles/boundary.qml",
+        "web": {
+          "fill": null,
+          "stroke": "#23272A",
+          "stroke_width": 1.5
+        }
+      },
+      "Zone": {
+        "qml": "styles/zone.qml",
+        "web": {
+          "fill": "#A9CC8E",
+          "fill_opacity": 0.5,
+          "stroke": "#6E9A44",
+          "stroke_width": 1
+        }
+      },
+      "Points": {
+        "qml": "styles/points.qml",
+        "web": {
+          "fill": "#2F7F74",
+          "stroke": "#FFFFFF",
+          "stroke_width": 1.5,
+          "marker_size": 9
+        }
+      },
+      "Route": {
+        "qml": "styles/route.qml",
+        "web": {
+          "stroke": "#3C8DC4",
+          "stroke_width": 3
+        }
+      },
+      "Lines": {
+        "qml": "styles/lines.qml",
+        "web": {
+          "stroke": "#B9B2A6",
+          "stroke_width": 1.5
+        }
+      },
+      "Background": {
+        "qml": "styles/background.qml",
+        "web": {
+          "opacity": 0.5
+        }
+      }
+    },
+    "route": {
+      "style": "animated",
+      "start_marker": "ring",
+      "end_marker": "pin"
+    },
+    "categorical_palette": [
+      "#348B5E",
+      "#BF881E",
+      "#C64214",
+      "#3C8DC4",
+      "#86549F"
+    ]
+  },
+  "motion": {
+    "fly_to_ms": 2200,
+    "route_draw": true,
+    "transition": "fade",
+    "respect_reduced_motion": true
+  },
+  "sound": {
+    "ambient": null,
+    "ambient_volume": 0.3,
+    "captions_required": true
+  },
+  "moods": {
+    "calm": {
+      "accent": "#2F7F74",
+      "tint": "#E3F1EF",
+      "sound": null
+    },
+    "joy": {
+      "accent": "#A87A0C",
+      "tint": "#FBF3DC",
+      "sound": null
+    },
+    "hope": {
+      "accent": "#2E78AE",
+      "tint": "#E5F1FA",
+      "sound": null
+    },
+    "tense": {
+      "accent": "#C2502C",
+      "tint": "#FBE7DF",
+      "sound": null
+    },
+    "sad": {
+      "accent": "#5D6B80",
+      "tint": "#ECEFF3",
+      "sound": null
+    },
+    "triumph": {
+      "accent": "#3E8E4F",
+      "tint": "#E7F2E9",
+      "sound": null
+    },
+    "unsettled": {
+      "accent": "#8A529F",
+      "tint": "#F1E9F5",
+      "sound": null
+    }
+  },
+  "print": {
+    "qpt": "print/report.qpt"
+  },
+  "thumbnail": "thumbnail.png",
+  "files": [
+    "theme.json",
+    "thumbnail.png",
+    "styles/boundary.qml",
+    "styles/zone.qml",
+    "styles/points.qml",
+    "styles/route.qml",
+    "styles/lines.qml",
+    "styles/background.qml",
+    "print/report.qpt",
+    "fonts/Jost-Variable.ttf"
+  ]
+}

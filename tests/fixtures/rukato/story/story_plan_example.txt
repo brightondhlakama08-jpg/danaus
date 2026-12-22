@@ -1,0 +1,35 @@
+STORY PLAN EXAMPLE: "Water for Rukato: 48 water points, one repair plan"
+Rukato practice pack. All places, organisations and figures are fictional.
+Compare this plan with your own after Module 1. There is no single right answer.
+
+Audience:  the donor's programme officer, reading on a phone
+Message:   Ward 4 needs repairs first, and committees are the key to keeping pumps working
+Layout:    Sidebar (try Story Arc for the mood line)
+Length:    5 chapters, about 4 minutes with voice-over
+
+CHAPTER 1  Rukato and its water                                   mood: calm
+  Map:     district boundary, wards, rivers, services
+  Text:    Four wards, four partners, 48 water points surveyed in March 2026.
+  Media:   WP-103_handpump.jpg, stream_ambience_30s.mp3 under the voice-over
+
+CHAPTER 2  Who depends on it                                      mood: warm
+  Map:     water points sized by users_per_day
+  Text:    On a normal day the working and partly working points serve about 6,159 people
+           (sum of users_per_day; people may use more than one point).
+  Media:   WP-201_queue.jpg (consent recorded)
+
+CHAPTER 3  Where the water stops                                  mood: tense
+  Map:     points coloured by status, zoom to Ward 4
+  Text:    13 of 48 points are broken. 8 of them are in Ward 4.
+  Media:   WP-402_broken_pump.jpg
+  Do not:  use WP-404_child_carrying_water.jpg. No consent was recorded.
+
+CHAPTER 4  The people who fix it                                  mood: hopeful
+  Map:     points where a water point committee exists
+  Text:    40 of 48 points have a committee. One of the broken points has none.
+  Media:   WP-105_committee_meeting.jpg (consent recorded)
+
+CHAPTER 5  The repair plan                                        mood: determined
+  Map:     broken points in Ward 4, numbered in repair order (most users first)
+  Text:    What a repair round costs, who does it, and how the donor can help.
+  Media:   your own voice-over, recorded on a phone

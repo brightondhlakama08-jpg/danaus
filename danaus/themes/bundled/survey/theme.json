@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "id": "survey",
+  "name": "Survey",
+  "version": "1.0.0",
+  "author": "AFINA Environmental and Marketing Consultants",
+  "licence": "CC BY 4.0",
+  "tier": "free",
+  "description": "Map first, with numbered chapters down the side and a findings box. Built for technical reports and PDF output.",
+  "good_for": [
+    "Hydrogeological surveys",
+    "ESIA baselines",
+    "Site assessments"
+  ],
+  "layout": "report",
+  "tokens": {
+    "colors": {
+      "background": "#FFFFFF",
+      "surface": "#F3F2EF",
+      "ink": "#1E2A33",
+      "muted": "#5A636A",
+      "accent": "#C4461F",
+      "accent_2": "#2F6FA8",
+      "positive": "#379460",
+      "warning": "#AC7200",
+      "negative": "#B72D2C"
+    },
+    "fonts": {
+      "heading": {
+        "family": "Jost",
+        "file": "fonts/Jost-Variable.ttf",
+        "licence": "OFL"
+      },
+      "body": {
+        "family": "Jost",
+        "file": "fonts/Jost-Variable.ttf",
+        "licence": "OFL"
+      }
+    },
+    "radius_px": 4,
+    "density": "compact",
+    "dark": false
+  },
+  "map": {
+    "basemap": {
+      "type": "xyz",
+      "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "attribution": "© OpenStreetMap contributors",
+      "opacity": 0.35,
+      "saturation": -100
+    },
+    "roles": {
+      "Boundary": {
+        "qml": "styles/boundary.qml",
+        "web": {
+          "fill": "#F3F2EF",
+          "fill_opacity": 0.4,
+          "stroke": "#1E2A33",
+          "stroke_width": 1.5
+        }
+      },
+      "Zone": {
+        "qml": "styles/zone.qml",
+        "web": {
+          "fill": "#E9D3A6",
+          "fill_opacity": 0.6,
+          "stroke": "#B8955A",
+          "stroke_width": 1
+        }
+      },
+      "Points": {
+        "qml": "styles/points.qml",
+        "web": {
+          "fill": "#FFFFFF",
+          "stroke": "#C4461F",
+          "stroke_width": 2,
+          "marker_size": 8
+        }
+      },
+      "Route": {
+        "qml": "styles/route.qml",
+        "web": {
+          "stroke": "#C4461F",
+          "stroke_width": 2.5
+        }
+      },
+      "Lines": {
+        "qml": "styles/lines.qml",
+        "web": {
+          "stroke": "#2F6FA8",
+          "stroke_width": 1.2,
+          "dash": [
+            4,
+            3
+          ]
+        }
+      },
+      "Background": {
+        "qml": "styles/background.qml",
+        "web": {
+          "opacity": 0.35
+        }
+      }
+    },
+    "route": {
+      "style": "solid",
+      "start_marker": "dot",
+      "end_marker": "flag"
+    },
+    "categorical_palette": [
+      "#379460",
+      "#AC7200",
+      "#B72D2C",
+      "#4085C3",
+      "#7C4CAB",
+      "#586365"
+    ]
+  },
+  "motion": {
+    "fly_to_ms": 1000,
+    "route_draw": false,
+    "transition": "none",
+    "respect_reduced_motion": true
+  },
+  "sound": {
+    "ambient": null,
+    "ambient_volume": 0.2,
+    "captions_required": true
+  },
+  "moods": {
+    "calm": {
+      "accent": "#2F6FA8",
+      "tint": "#EAF1F8",
+      "sound": null
+    },
+    "hope": {
+      "accent": "#3E8E4F",
+      "tint": "#E7F2E9",
+      "sound": null
+    },
+    "tense": {
+      "accent": "#C4461F",
+      "tint": "#FBE9E2",
+      "sound": null
+    }
+  },
+  "print": {
+    "qpt": "print/report.qpt"
+  },
+  "thumbnail": "thumbnail.png",
+  "files": [
+    "theme.json",
+    "thumbnail.png",
+    "styles/boundary.qml",
+    "styles/zone.qml",
+    "styles/points.qml",
+    "styles/route.qml",
+    "styles/lines.qml",
+    "styles/background.qml",
+    "print/report.qpt",
+    "fonts/Jost-Variable.ttf"
+  ]
+}

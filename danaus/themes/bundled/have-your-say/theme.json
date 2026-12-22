@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "id": "have-your-say",
+  "name": "Have Your Say",
+  "version": "1.0.0",
+  "author": "AFINA Environmental and Marketing Consultants",
+  "licence": "CC BY 4.0",
+  "tier": "free",
+  "description": "Plain-language consultation: big text, numbered steps, and a comment form on every chapter.",
+  "good_for": [
+    "Public consultation",
+    "ESIA disclosure",
+    "Community meetings"
+  ],
+  "layout": "sidebar",
+  "tokens": {
+    "colors": {
+      "background": "#F5F3EE",
+      "surface": "#FFFFFF",
+      "ink": "#1B2621",
+      "muted": "#525D57",
+      "accent": "#1F5C45",
+      "accent_2": "#F2C53D",
+      "positive": "#31795A",
+      "warning": "#A47517",
+      "negative": "#B32D17"
+    },
+    "fonts": {
+      "heading": {
+        "family": "Jost",
+        "file": "fonts/Jost-Variable.ttf",
+        "licence": "OFL"
+      },
+      "body": {
+        "family": "Jost",
+        "file": "fonts/Jost-Variable.ttf",
+        "licence": "OFL"
+      }
+    },
+    "radius_px": 16,
+    "density": "comfortable",
+    "dark": false
+  },
+  "map": {
+    "basemap": {
+      "type": "xyz",
+      "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "attribution": "© OpenStreetMap contributors",
+      "opacity": 0.6,
+      "saturation": -40
+    },
+    "roles": {
+      "Boundary": {
+        "qml": "styles/boundary.qml",
+        "web": {
+          "fill": null,
+          "stroke": "#1F5C45",
+          "stroke_width": 2
+        }
+      },
+      "Zone": {
+        "qml": "styles/zone.qml",
+        "web": {
+          "fill": "#E8C4B8",
+          "fill_opacity": 0.6,
+          "stroke": "#B5442B",
+          "stroke_width": 1
+        }
+      },
+      "Points": {
+        "qml": "styles/points.qml",
+        "web": {
+          "fill": "#1F5C45",
+          "stroke": "#FFFFFF",
+          "stroke_width": 2,
+          "marker_size": 11
+        }
+      },
+      "Route": {
+        "qml": "styles/route.qml",
+        "web": {
+          "stroke": "#F2C53D",
+          "stroke_width": 5
+        }
+      },
+      "Lines": {
+        "qml": "styles/lines.qml",
+        "web": {
+          "stroke": "#6FA8DC",
+          "stroke_width": 2
+        }
+      },
+      "Background": {
+        "qml": "styles/background.qml",
+        "web": {
+          "opacity": 0.6
+        }
+      }
+    },
+    "route": {
+      "style": "solid",
+      "start_marker": "dot",
+      "end_marker": "pin"
+    },
+    "categorical_palette": [
+      "#31795A",
+      "#A47517",
+      "#B32D17",
+      "#1472C2",
+      "#885492"
+    ]
+  },
+  "motion": {
+    "fly_to_ms": 1200,
+    "route_draw": false,
+    "transition": "fade",
+    "respect_reduced_motion": true
+  },
+  "sound": {
+    "ambient": null,
+    "ambient_volume": 0.2,
+    "captions_required": true
+  },
+  "moods": {
+    "calm": {
+      "accent": "#1F5C45",
+      "tint": "#E6F0EB",
+      "sound": null
+    },
+    "hope": {
+      "accent": "#1F6FB2",
+      "tint": "#E5F1FA",
+      "sound": null
+    },
+    "tense": {
+      "accent": "#B5442B",
+      "tint": "#FBE7DF",
+      "sound": null
+    },
+    "sad": {
+      "accent": "#5D6B80",
+      "tint": "#ECEFF3",
+      "sound": null
+    }
+  },
+  "print": {
+    "qpt": "print/report.qpt"
+  },
+  "thumbnail": "thumbnail.png",
+  "files": [
+    "theme.json",
+    "thumbnail.png",
+    "styles/boundary.qml",
+    "styles/zone.qml",
+    "styles/points.qml",
+    "styles/route.qml",
+    "styles/lines.qml",
+    "styles/background.qml",
+    "print/report.qpt",
+    "fonts/Jost-Variable.ttf"
+  ],
+  "x-comments": {
+    "enabled": true,
+    "prompt": "Have your say"
+  }
+}

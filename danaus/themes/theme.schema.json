@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:danaus:theme:1.0",
+  "title": "Danaus theme package manifest (theme.json)",
+  "description": "Shared contract between the Danaus QGIS plugin and the Danaus Player on the AFINA website. A theme package is a .danaus-theme zip holding theme.json plus the files it lists. Keep this file identical in both codebases.",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "version", "tier", "layout", "tokens", "map", "motion", "thumbnail"],
+  "additionalProperties": false,
+  "patternProperties": { "^x-": {} },
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]{3,40}$" },
+    "name": { "type": "string", "minLength": 2, "maxLength": 40 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "author": { "type": "string" },
+    "licence": { "type": "string", "description": "Licence of the theme's assets, e.g. CC BY 4.0. Code is never part of a theme." },
+    "tier": { "enum": ["free", "premium", "organisation"] },
+    "description": { "type": "string", "maxLength": 200 },
+    "good_for": { "type": "array", "items": { "type": "string" }, "maxItems": 6 },
+    "layout": { "enum": ["sidebar", "cinematic", "report", "swipe", "timeline", "fieldtour"] },
+    "tokens": {
+      "type": "object",
+      "required": ["colors", "fonts"],
+      "additionalProperties": false,
+      "properties": {
+        "colors": {
+          "type": "object",
+          "required": ["background", "surface", "ink", "muted", "accent"],
+          "additionalProperties": false,
+          "properties": {
+            "background": { "$ref": "#/$defs/hex" }, "surface": { "$ref": "#/$defs/hex" }, "ink": { "$ref": "#/$defs/hex" },
+            "muted": { "$ref": "#/$defs/hex" }, "accent": { "$ref": "#/$defs/hex" }, "accent_2": { "$ref": "#/$defs/hex" },
+            "positive": { "$ref": "#/$defs/hex" }, "warning": { "$ref": "#/$defs/hex" }, "negative": { "$ref": "#/$defs/hex" }
+          }
+        },
+        "fonts": {
+          "type": "object",
+          "required": ["heading", "body"],
+          "additionalProperties": false,
+          "properties": { "heading": { "$ref": "#/$defs/font" }, "body": { "$ref": "#/$defs/font" } }
+        },
+        "radius_px": { "type": "number", "minimum": 0, "maximum": 32 },
+        "density": { "enum": ["compact", "comfortable"] },
+        "dark": { "type": "boolean" }
+      }
+    },
+    "map": {
+      "type": "object",
+      "required": ["basemap", "roles"],
+      "additionalProperties": false,
+      "properties": {
+        "basemap": {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "enum": ["xyz", "vector", "none"] },
+            "url": { "type": "string" },
+            "attribution": { "type": "string" },
+            "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "saturation": { "type": "number", "minimum": -100, "maximum": 100 }
+          }
+        },
+        "roles": {
+          "type": "object",
+          "description": "One style per layer role. qml is used inside QGIS; web is used by the Danaus Player.",
+          "required": ["Boundary", "Zone", "Points", "Route", "Lines", "Background"],
+          "additionalProperties": false,
+          "properties": {
+            "Boundary": { "$ref": "#/$defs/role" }, "Zone": { "$ref": "#/$defs/role" }, "Points": { "$ref": "#/$defs/role" },
+            "Route": { "$ref": "#/$defs/role" }, "Lines": { "$ref": "#/$defs/role" }, "Background": { "$ref": "#/$defs/role" }
+          }
+        },
+        "route": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "style": { "enum": ["dotted", "dashed", "solid", "animated"] },
+            "start_marker": { "enum": ["ring", "dot", "none"] },
+            "end_marker": { "enum": ["pin", "flag", "none"] }
+          }
+        },
+        "categorical_palette": { "type": "array", "items": { "$ref": "#/$defs/hex" }, "minItems": 3, "maxItems": 8, "description": "Colour-blind-safe order for 'colour points by'." }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "required": ["respect_reduced_motion"],
+      "additionalProperties": false,
+      "properties": {
+        "fly_to_ms": { "type": "integer", "minimum": 0, "maximum": 8000 },
+        "route_draw": { "type": "boolean" },
+        "transition": { "enum": ["fade", "slide", "none"] },
+        "respect_reduced_motion": { "const": true }
+      }
+    },
+    "sound": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ambient": { "type": ["string", "null"], "description": "Relative path to an audio file inside the package." },
+        "ambient_volume": { "type": "number", "minimum": 0, "maximum": 1 },
+        "captions_required": { "type": "boolean" }
+      }
+    },
+    "moods": {
+      "type": "object",
+      "description": "Per-chapter variants chosen by the Emotion Engine or the author.",
+      "propertyNames": { "enum": ["calm", "joy", "hope", "tense", "sad", "triumph", "unsettled"] },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": { "accent": { "$ref": "#/$defs/hex" }, "tint": { "$ref": "#/$defs/hex" }, "sound": { "type": ["string", "null"] } }
+      }
+    },
+    "print": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "qpt": { "type": "string", "description": "QGIS print layout template used for the PDF report." } }
+    },
+    "thumbnail": { "type": "string" },
+    "files": { "type": "array", "items": { "type": "string" }, "description": "Manifest of every file in the package." }
+  },
+  "$defs": {
+    "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "font": {
+      "type": "object",
+      "required": ["family", "licence"],
+      "additionalProperties": false,
+      "properties": {
+        "family": { "type": "string" },
+        "file": { "type": "string" },
+        "licence": { "enum": ["OFL", "Apache-2.0", "system"] }
+      }
+    },
+    "role": {
+      "type": "object",
+      "required": ["qml", "web"],
+      "additionalProperties": false,
+      "properties": {
+        "qml": { "type": "string" },
+        "web": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fill": { "type": ["string", "null"] }, "fill_opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "stroke": { "type": ["string", "null"] }, "stroke_width": { "type": "number", "minimum": 0 },
+            "dash": { "type": ["array", "null"], "items": { "type": "number" } },
+            "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "hatch": { "type": "boolean" }, "marker_size": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

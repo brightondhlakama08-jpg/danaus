@@ -1,0 +1,10 @@
+Rukato practice pack
+Copyright 2026 AFINA Environmental and Marketing Consultants
+
+The data, illustrations and sound in this pack are licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+You may share and adapt them for any purpose, including commercial training, as long as you give credit:
+  "Rukato practice pack, AFINA Environmental and Marketing Consultants, CC BY 4.0"
+Licence text: https://creativecommons.org/licenses/by/4.0/
+
+All places, organisations, people and figures in this pack are fictional.
+The OpenStreetMap background in the QGIS project is loaded online and is (c) OpenStreetMap contributors, under the ODbL.
