@@ -139,7 +139,9 @@ def route_symbol(web: dict, how: str) -> QgsLineSymbol:
         {"geometryModifier": "segments_to_lines($geometry)"})
     generator.setSymbolType(_line_type())
     generator.setSubSymbol(inner)
-    symbol = QgsLineSymbol([generator])
+    # Not QgsLineSymbol([generator]): QGIS 3.28 loses a layer given in a list, and crashes.
+    symbol = QgsLineSymbol.createSimple({})
+    symbol.changeSymbolLayer(0, generator)
     symbol.setOpacity(web.get("opacity", 1.0))
     return symbol
 

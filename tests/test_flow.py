@@ -112,6 +112,7 @@ def test_chips_come_from_the_file_and_hide_moods_in_facts_mode():
 
 
 def points(project, name, *xy):
+    """Not at 0, 0 when the extent matters: QGIS 3.28 takes that point for no place at all."""
     layer = QgsVectorLayer("Point?crs=EPSG:4326", name, "memory")
     features = []
     for x, y in xy:
@@ -145,12 +146,12 @@ def test_bookmarks_come_first(project):
 
 
 def test_selected_features_then_split(project):
-    layer = points(project, "Boreholes", (0, 0), (10, 10))
+    layer = points(project, "Boreholes", (1, 1), (11, 11))
     first = next(layer.getFeatures()).id()
     layer.select([first])
     chapters, source = propose.propose(project, [layer.id()])
     assert source == "selected features" and len(chapters) == 1
-    assert chapters[0].view.xmin < 0 < chapters[0].view.xmax
+    assert chapters[0].view.xmin < 1 < chapters[0].view.xmax
 
     layer.removeSelection()
     chapters, source = propose.propose(project, [layer.id()])
@@ -326,7 +327,7 @@ def test_one_click_gives_chapters_moods_and_drafts(
 def test_offline_keeps_chapters_and_moods(
     plugin, project, settings, auth_manager, monkeypatch
 ):
-    layer = points(project, "Incidents", (0, 0), (10, 10))
+    layer = points(project, "Incidents", (1, 1), (11, 11))
     accept_first_dialog(monkeypatch, layer.id())
     settings.anthropic_url = "http://127.0.0.1:9"
     secrets.store(secrets.ANTHROPIC, KEY, settings)
@@ -342,7 +343,7 @@ def test_offline_keeps_chapters_and_moods(
 
 
 def test_cancel_keeps_earlier_steps(plugin, project, settings, monkeypatch):
-    layer = points(project, "Incidents", (0, 0), (10, 10))
+    layer = points(project, "Incidents", (1, 1), (11, 11))
     accept_first_dialog(monkeypatch, layer.id())
     plugin.controller.story.ai_agreed = True
 

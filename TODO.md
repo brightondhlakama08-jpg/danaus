@@ -5,7 +5,7 @@ The rename is described in CHANGELOG.md.
 Running list of what is stubbed, skipped or waiting on a decision.
 
 ## Needs your decision or input
-- [ ] Replace placeholders: `[CONTACT EMAIL]` in `danaus/metadata.txt`, `[TRAINING URL]` in `danaus/constants.py`, `[AFINA API URL]` in `danaus/core/settings.py`. `scripts/package.py` won't make a release zip until the email is real, because plugins.qgis.org needs it.
+- [ ] Replace placeholders: `[TRAINING URL]` in `danaus/constants.py` and `[AFINA API URL]` in `danaus/core/settings.py`. Danaus says these services aren't open yet until they have real addresses.
 - [ ] **Make the GitHub repository public** before uploading to plugins.qgis.org. Until then the plugin's "Source code" and "Report a problem" links lead other people to a page not found.
 - [x] Q7: ffmpeg 9.0.2 is installed for this user with winget, as a dev tool only. It doesn't ship in the plugin. Shells opened before the install need restarting to find it.
 - [ ] **Download 11 CC0 sounds by hand.** BigSoundBank's policy bars automated tools from its audio files, so a person must do this. Steps and links: `docs/sound-library.md`. Until then the library holds only generated room tone, and ambience suggestions find nothing.

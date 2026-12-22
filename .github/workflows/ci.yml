@@ -70,6 +70,10 @@ jobs:
     needs: stories
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit, firefox, edge]
     # Has Node and the browsers. Keep its version the same as @playwright/test in package.json.
     container: mcr.microsoft.com/playwright:v1.56.1-noble
     env:
@@ -91,7 +95,8 @@ jobs:
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git diff --exit-code --stat -- ../danaus/export/assets/player
-      - run: npx playwright install msedge
+      - if: matrix.browser == 'edge'
+        run: npx playwright install msedge
         timeout-minutes: 5
-      - run: npx playwright test --reporter=dot
+      - run: xvfb-run -a npx playwright test --reporter=dot --project=${{ matrix.browser }}
         timeout-minutes: 12
