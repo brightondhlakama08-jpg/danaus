@@ -6,7 +6,7 @@ Running list of what is stubbed, skipped or waiting on a decision.
 
 ## Needs your decision or input
 - [ ] Replace placeholders: `[TRAINING URL]` in `danaus/constants.py` and `[AFINA API URL]` in `danaus/core/settings.py`. Danaus says these services aren't open yet until they have real addresses.
-- [ ] **Make the GitHub repository public** before uploading to plugins.qgis.org. Until then the plugin's "Source code" and "Report a problem" links lead other people to a page not found.
+- [ ] Upload `dist/danaus-0.2.0.zip` to plugins.qgis.org, signed in with an OSGeo account.
 - [x] Q7: ffmpeg 9.0.2 is installed for this user with winget, as a dev tool only. It doesn't ship in the plugin. Shells opened before the install need restarting to find it.
 - [ ] **Download 11 CC0 sounds by hand.** BigSoundBank's policy bars automated tools from its audio files, so a person must do this. Steps and links: `docs/sound-library.md`. Until then the library holds only generated room tone, and ambience suggestions find nothing.
 - [ ] Listen to each sound before shipping. They are not African recordings: the market is French, the birds aren't local, and there are no frogs. See `docs/sound-library.md`.
