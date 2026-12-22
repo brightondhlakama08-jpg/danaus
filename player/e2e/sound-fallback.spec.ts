@@ -22,3 +22,14 @@ test("if sound can't play, the reader is told and the story carries on", async (
   await expect(page.locator('.ng-rail [aria-current="step"]')).toHaveAttribute("href", "#chapter-two");
   expect(errors).toEqual([]);
 });
+
+test("if sound never starts, the reader is told", async ({ page }) => {
+  await page.addInitScript(() => {
+    const Context = window.AudioContext ?? (window as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (Context) Context.prototype.resume = () => new Promise(() => undefined);
+  });
+  await page.goto(url);
+  await page.getByRole("button", { name: "Start with sound" }).click();
+  await expect(page.locator(".ng-sound-note")).toBeVisible({ timeout: 8000 });
+  await expect(page.getByRole("button", { name: "Mute" })).toBeHidden();
+});

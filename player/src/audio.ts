@@ -4,6 +4,7 @@ import type { AssetUrls, AudioTrack, Chapter, Story } from "./types";
 
 const FADE_SECONDS = 1.2;
 const DUCKED = 0.25; // ambience and music level under narration
+const START_SECONDS = 4; // Firefox waits forever on a computer with no sound output
 
 export interface Cue {
   start: number;
@@ -86,7 +87,11 @@ export class AudioEngine {
     const Context = window.AudioContext ?? (window as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!Context) return false;
     this.context = new Context();
-    await this.context.resume();
+    const ready = await Promise.race([
+      this.context.resume().then(() => true, () => false),
+      new Promise<boolean>((done) => setTimeout(() => done(false), START_SECONDS * 1000)),
+    ]);
+    if (!ready) return false;
     this.master = this.context.createGain();
     this.master.connect(this.context.destination);
     this.report("on");
