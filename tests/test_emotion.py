@@ -184,7 +184,7 @@ VIEW = MapView(0.0, 0.0, 1.0, 1.0, "EPSG:4326", 1000)
 def field_type(name):
     if Qgis.versionInt() >= 33800:
         return getattr(QMetaType.Type, name)
-    return getattr(QVariant, name)
+    return getattr(QVariant, {"QString": "String"}.get(name, name))
 
 
 def memory(kind, name, *wkts, values=None):

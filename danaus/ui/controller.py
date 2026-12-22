@@ -24,14 +24,17 @@ class StoryController(QObject):
         self.reload()
         self.project.readProject.connect(self._project_changed)
         self.project.cleared.connect(self._project_changed)
+        # QGIS 3.28 still gives the old folder when the file name changes, so listen to both.
         self.project.fileNameChanged.connect(self._folder_changed)
+        self.project.homePathChanged.connect(self._folder_changed)
 
     def disconnect_project(self) -> None:
         for signal in (self.project.readProject, self.project.cleared):
             with contextlib.suppress(TypeError):
                 signal.disconnect(self._project_changed)
-        with contextlib.suppress(TypeError):
-            self.project.fileNameChanged.disconnect(self._folder_changed)
+        for signal in (self.project.fileNameChanged, self.project.homePathChanged):
+            with contextlib.suppress(TypeError):
+                signal.disconnect(self._folder_changed)
 
     def _folder_changed(self) -> None:
         """Runs before "Save as" writes the file, so photos are stored relative to its folder."""

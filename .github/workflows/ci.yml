@@ -68,18 +68,17 @@ jobs:
 
   player:
     needs: stories
-    runs-on: ubuntu-24.04  # Playwright 1.56 doesn't know 26.04
-    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Has Node and the browsers. Keep its version the same as @playwright/test in package.json.
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    env:
+      HOME: /root  # Firefox refuses a home folder that belongs to someone else
     defaults:
       run:
         working-directory: player
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: player/package-lock.json
       - uses: actions/download-artifact@v4
         with:
           name: stories
@@ -89,6 +88,10 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: The player in the plugin is the one built here
-        run: git diff --exit-code --stat -- ../danaus/export/assets/player
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npx playwright test --reporter=dot  # Edge comes with the runner
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git diff --exit-code --stat -- ../danaus/export/assets/player
+      - run: npx playwright install msedge
+        timeout-minutes: 5
+      - run: npx playwright test --reporter=dot
+        timeout-minutes: 12

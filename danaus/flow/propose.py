@@ -79,8 +79,7 @@ def from_themes(project, full: QgsRectangle, crs) -> list:
 
 
 def combined_extent(project, layer_objects: list, crs) -> QgsRectangle:
-    full = QgsRectangle()
-    full.setNull()
+    full = QgsRectangle()  # null until something is added to it
     context = project.transformContext()
     for layer in layer_objects:
         extent = layer.extent()

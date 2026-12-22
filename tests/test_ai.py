@@ -31,7 +31,7 @@ def field_type(name):
     """QgsField takes QMetaType from QGIS 3.38, QVariant before that."""
     if Qgis.versionInt() >= 33800:
         return getattr(QMetaType.Type, name)
-    return getattr(QVariant, name)
+    return getattr(QVariant, {"QString": "String"}.get(name, name))
 
 
 def add_field(layer, name, kind):
