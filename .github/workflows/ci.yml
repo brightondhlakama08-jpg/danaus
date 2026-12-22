@@ -41,13 +41,33 @@ jobs:
       QT_QPA_PLATFORM: offscreen
       PIP_BREAK_SYSTEM_PACKAGES: "1"
     steps:
+      # QGIS's image has no git, and the zip builder asks git which files are ours.
+      - run: apt-get update -q && apt-get install -yq git
       - uses: actions/checkout@v4
       - run: python3 -m pip install pytest pytest-qgis jsonschema
-      # The container runs as another user, and git refuses a folder it doesn't own.
+      # The files belong to another user in the container, and git refuses them without this.
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: python3 -m pytest -q
 
+  stories:
+    # Real exports for the player's tests to open.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: qgis/qgis:ltr
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - run: apt-get update -q && apt-get install -yq ffmpeg
+      - uses: actions/checkout@v4
+      - run: python3 scripts/export_fixtures.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stories
+          path: player/e2e/fixtures
+          retention-days: 3
+
   player:
+    needs: stories
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -60,9 +80,15 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: player/package-lock.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: stories
+          path: player/e2e/fixtures
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
       - name: The player in the plugin is the one built here
-        run: git diff --exit-code -- ../danaus/export/assets/player
+        run: git diff --exit-code --stat -- ../danaus/export/assets/player
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright test --reporter=dot  # Edge comes with the runner

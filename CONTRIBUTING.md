@@ -30,7 +30,8 @@ scripts\smoke_qgis.bat output_folder light
 The first runs the unit tests. The second opens a real QGIS with an empty profile, uses the plugin,
 and saves screenshots and a report. Set `DANAUS_SMOKE_PART=plans` for the second half.
 
-The story player is TypeScript. In `player/`:
+The story player is TypeScript. Its tests open real stories, so make those first with
+`scripts\qgis-python.bat scripts\export_fixtures.py`. Then, in `player/`:
 
 ```
 npm ci
