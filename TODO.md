@@ -5,7 +5,8 @@ The rename is described in CHANGELOG.md.
 Running list of what is stubbed, skipped or waiting on a decision.
 
 ## Needs your decision or input
-- [ ] Replace placeholders: `[REPO URL]`, `[TRACKER URL]` and `[CONTACT EMAIL]` in `danaus/metadata.txt`, `[TRAINING URL]` in `danaus/constants.py`, `[AFINA API URL]` in `danaus/core/settings.py`. `scripts/package.py` won't make a release zip until the ones in `metadata.txt` are real, because plugins.qgis.org needs them.
+- [ ] Replace placeholders: `[CONTACT EMAIL]` in `danaus/metadata.txt`, `[TRAINING URL]` in `danaus/constants.py`, `[AFINA API URL]` in `danaus/core/settings.py`. `scripts/package.py` won't make a release zip until the email is real, because plugins.qgis.org needs it.
+- [ ] **Make the GitHub repository public** before uploading to plugins.qgis.org. Until then the plugin's "Source code" and "Report a problem" links lead other people to a page not found.
 - [x] Q7: ffmpeg 9.0.2 is installed for this user with winget, as a dev tool only. It doesn't ship in the plugin. Shells opened before the install need restarting to find it.
 - [ ] **Download 11 CC0 sounds by hand.** BigSoundBank's policy bars automated tools from its audio files, so a person must do this. Steps and links: `docs/sound-library.md`. Until then the library holds only generated room tone, and ambience suggestions find nothing.
 - [ ] Listen to each sound before shipping. They are not African recordings: the market is French, the birds aren't local, and there are no frogs. See `docs/sound-library.md`.
@@ -38,7 +39,6 @@ Running list of what is stubbed, skipped or waiting on a decision.
 - [ ] "Publish to my profile" isn't built. The brief's Phase 5 doesn't ask for it.
 - [ ] The dock shows the chapter list, moods, arc and suggestions. The real preview opens in the browser, from More.
 - [x] `scripts/package.py` copies `prompts/library.json` to `danaus/ai/library.json`.
-- [ ] CI (`.github/workflows/ci.yml`) has never run: it needs the GitHub repository. Its first run may need fixes, above all on QGIS 3.28.
 - [ ] `supportsQt6` is gone from `metadata.txt`, as the plugin site asks, and QGIS 4 doesn't need it. The rarer QGIS 3 builds made with Qt 6 still look for it and will call Danaus incompatible.
 - [ ] The user guide is in English only.
 - [ ] AI text through the Danaus account (credits) isn't built. The account window shows the credits, and Settings says to use your own key.

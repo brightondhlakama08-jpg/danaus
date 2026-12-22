@@ -208,12 +208,11 @@ def test_files_that_must_not_ship_stop_the_build(files, name, said):
     ("name=Danaus", "name=Danaus for QGIS", "QGIS"), ("version=0.2.0", "version=two", "version"),
     ("category=Web", "category=Stories", "category"),
     ("server=False", "server=False\nsupportsQt6=True", "supportsQt6"),
-    ("tracker=[TRACKER URL]", "tracker=http://example.org", "https"),
+    ("tracker=https://", "tracker=http://", "https"),
 ])
 def test_metadata_mistakes_stop_the_build(files, old, new, said):
     text = files["danaus/metadata.txt"].decode("utf-8").replace("\r\n", "\n")
-    if old not in text:
-        pytest.skip("the real address is in place")
+    assert old in text
     changed = {**files, "danaus/metadata.txt": text.replace(old, new).encode("utf-8")}
     assert any(said in p for p in package.problems(changed))
 
